@@ -1,0 +1,37 @@
+def sol(arr):
+    n=len(arr)
+    d={}
+    d[(0,0,0,0)]=1
+    x=0
+    y=0
+    z=0
+    w=0
+    b=0
+    ans=0
+    for i in range(n):
+        if arr[i]==6:
+            x=x+1
+        if arr[i]==7:
+            y=y+1
+        if arr[i]==8:
+            z=z+1
+        if arr[i]==9:
+            w=w+1
+        if arr[i]==10:
+            b=b+1
+        A=x-y
+        B=y-z
+        C=z-w
+        D=w-b
+            
+            
+        state=(A,B,C,D)
+        if state in d:
+            ans=ans+d[state]
+        d[state]=d.get(state,0)+1
+        
+    return ans
+    
+arr = [6,7,8,9,10]
+print(sol(arr))
+            
